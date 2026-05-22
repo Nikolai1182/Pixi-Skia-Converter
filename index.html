@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixi → Skia Converter</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <p class="app__title">Пример страницы:</p>
+
+      <div class="app__layout">
+        <aside class="sidebar">
+          <section class="sidebar__section">
+            <h2 class="sidebar__heading">Действия</h2>
+            <button type="button" id="btn-generate" class="btn btn--primary">
+              Сгенерировать случайную линию/фигуру
+            </button>
+            <button type="button" id="btn-export" class="btn btn--primary">
+              Экспорт в PDF
+            </button>
+          </section>
+
+          <section class="sidebar__section">
+            <h2 class="sidebar__heading">Сцены</h2>
+            <div id="scene-buttons" class="scene-buttons" role="group" aria-label="Тестовые сцены"></div>
+            <button type="button" id="btn-next-scene" class="btn btn--secondary">
+              Следующая сцена →
+            </button>
+            <label class="toggle">
+              <input type="checkbox" id="auto-scene" />
+              <span>Авто (5 сек)</span>
+            </label>
+          </section>
+
+          <p id="status" class="status" aria-live="polite">Загрузка…</p>
+        </aside>
+
+        <main class="canvases">
+          <section class="canvas-panel">
+            <header class="canvas-panel__header">
+              <span>Канвас1</span>
+              <span class="canvas-panel__tech">Pixi.js</span>
+            </header>
+            <div id="pixi-host" class="canvas-panel__host"></div>
+          </section>
+
+          <section class="canvas-panel">
+            <header class="canvas-panel__header">
+              <span>Канвас2</span>
+              <span class="canvas-panel__tech">Skia</span>
+            </header>
+            <canvas id="skia-canvas" class="canvas-panel__canvas" width="480" height="360"></canvas>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
